@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rocket Escape</title>
+
+<style>
+
+body{
+
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Arial;
+}
+
+canvas{
+
+display:block;
+background:
+radial-gradient(circle,#020617,#000);
+}
+
+.ui{
+
+position:fixed;
+top:20px;
+left:20px;
+color:white;
+z-index:999;
+}
+
+.ui h1{
+
+margin:0;
+font-size:42px;
+color:#38bdf8;
+}
+
+.ui p{
+
+font-size:22px;
+margin:10px 0;
+}
+
+.backBtn{
+
+position:fixed;
+top:20px;
+right:20px;
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:18px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:
+linear-gradient(
+90deg,
+#0ea5e9,
+#38bdf8
+);
+
+color:white;
+}
+
+.controls{
+
+position:fixed;
+
+bottom:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:
+rgba(15,23,42,0.8);
+
+padding:16px 26px;
+
+border-radius:18px;
+
+color:white;
+
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button
+class="backBtn"
+onclick="window.location.href='funlab.html'"
+>
+
+BACK
+
+</button>
+
+<div class="ui">
+
+<h1>ROCKET ESCAPE</h1>
+
+<p>
+Score:
+<span id="score">0</span>
+</p>
+
+<p>
+Level:
+<span id="level">1</span>
+</p>
+
+</div>
+
+<div class="controls">
+
+WASD TO MOVE 🚀
+
+Avoid planets and survive
+
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+const canvas =
+document.getElementById("canvas");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+// UI
+
+const scoreText =
+document.getElementById("score");
+
+const levelText =
+document.getElementById("level");
+
+// GAME
+
+let score = 0;
+
+let level = 1;
+
+let gameOver = false;
+
+let keys = {};
+
+let planets = [];
+
+let stars = [];
+
+// STARS
+
+for(let i=0;i<200;i++){
+
+stars.push({
+
+x:
+Math.random()*canvas.width,
+
+y:
+Math.random()*canvas.height,
+
+size:
+Math.random()*2
+});
+}
+
+// PLAYER
+
+const rocket = {
+
+x:
+150,
+
+y:
+canvas.height/2,
+
+vx:0,
+
+vy:0,
+
+size:26
+};
+
+// INPUT
+
+document.addEventListener(
+"keydown",
+e=>{
+
+keys[e.key.toLowerCase()] = true;
+});
+
+document.addEventListener(
+"keyup",
+e=>{
+
+keys[e.key.toLowerCase()] = false;
+});
+
+// SPAWN PLANETS
+
+function spawnPlanet(){
+
+planets.push({
+
+x:
+canvas.width + 100,
+
+y:
+Math.random()*
+(canvas.height-200)+100,
+
+radius:
+40 + Math.random()*40,
+
+speed:
+3 + level*0.5
+});
+}
+
+// START
+
+setInterval(()=>{
+
+if(!gameOver){
+
+spawnPlanet();
+}
+
+},1400);
+
+// RESET GAME
+
+function resetGame(){
+
+score = 0;
+
+level = 1;
+
+rocket.x = 150;
+
+rocket.y = canvas.height/2;
+
+rocket.vx = 0;
+
+rocket.vy = 0;
+
+planets = [];
+
+gameOver = false;
+
+scoreText.innerText = score;
+
+levelText.innerText = level;
+}
+
+// DRAW LOOP
+
+function draw(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+// STARS
+
+stars.forEach(s=>{
+
+ctx.fillStyle =
+"white";
+
+ctx.beginPath();
+
+ctx.arc(
+s.x,
+s.y,
+s.size,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+});
+
+// CONTROLS
+
+if(keys["w"]) rocket.vy -= 0.4;
+
+if(keys["s"]) rocket.vy += 0.4;
+
+if(keys["a"]) rocket.vx -= 0.4;
+
+if(keys["d"]) rocket.vx += 0.4;
+
+// FRICTION
+
+rocket.vx *= 0.97;
+
+rocket.vy *= 0.97;
+
+// MOVE
+
+rocket.x += rocket.vx;
+
+rocket.y += rocket.vy;
+
+// KEEP IN SCREEN
+
+if(rocket.x < 0)
+rocket.x = 0;
+
+if(rocket.x > canvas.width)
+rocket.x = canvas.width;
+
+if(rocket.y < 0)
+rocket.y = 0;
+
+if(rocket.y > canvas.height)
+rocket.y = canvas.height;
+
+// DRAW ROCKET
+
+ctx.save();
+
+ctx.translate(
+rocket.x,
+rocket.y
+);
+
+const angle =
+Math.atan2(
+rocket.vy,
+rocket.vx
+);
+
+ctx.rotate(angle);
+
+// FIRE
+
+ctx.fillStyle =
+"orange";
+
+ctx.beginPath();
+
+ctx.moveTo(-20,-10);
+
+ctx.lineTo(-55,0);
+
+ctx.lineTo(-20,10);
+
+ctx.closePath();
+
+ctx.fill();
+
+// BODY
+
+ctx.fillStyle =
+"#ef4444";
+
+ctx.beginPath();
+
+ctx.moveTo(35,0);
+
+ctx.lineTo(-10,-18);
+
+ctx.lineTo(-25,-12);
+
+ctx.lineTo(-25,12);
+
+ctx.lineTo(-10,18);
+
+ctx.closePath();
+
+ctx.fill();
+
+// WINDOW
+
+ctx.fillStyle =
+"#7dd3fc";
+
+ctx.beginPath();
+
+ctx.arc(
+5,
+0,
+6,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+ctx.restore();
+
+// PLANETS
+
+planets.forEach((p,index)=>{
+
+p.x -= p.speed;
+
+// PLANET
+
+const glow =
+ctx.createRadialGradient(
+p.x,
+p.y,
+10,
+p.x,
+p.y,
+p.radius
+);
+
+glow.addColorStop(
+0,
+"#7dd3fc"
+);
+
+glow.addColorStop(
+1,
+"#0ea5e9"
+);
+
+ctx.fillStyle =
+glow;
+
+ctx.beginPath();
+
+ctx.arc(
+p.x,
+p.y,
+p.radius,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+// COLLISION
+
+const dx =
+p.x - rocket.x;
+
+const dy =
+p.y - rocket.y;
+
+const dist =
+Math.sqrt(dx*dx + dy*dy);
+
+if(
+dist <
+p.radius + 15
+&&
+!gameOver
+){
+
+gameOver = true;
+
+// MOVE ROCKET AWAY
+
+rocket.x = -9999;
+rocket.y = -9999;
+
+setTimeout(()=>{
+
+alert(
+"YOU CRASHED 🌍\n\nScore: "
++ score
+);
+
+resetGame();
+
+},100);
+}
+
+// REMOVE PLANET
+
+if(p.x < -200){
+
+planets.splice(index,1);
+
+score += 10;
+
+scoreText.innerText =
+score;
+
+// LEVEL UP
+
+if(score % 100 === 0){
+
+level++;
+
+levelText.innerText =
+level;
+}
+}
+});
+
+requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+
+</html>

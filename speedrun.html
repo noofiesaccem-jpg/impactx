@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rocket Speed Run</title>
+
+<style>
+
+body{
+
+margin:0;
+overflow:hidden;
+
+background:
+linear-gradient(#020617,#071b34);
+
+font-family:Arial;
+}
+
+canvas{
+
+display:block;
+}
+
+/* UI */
+
+.ui{
+
+position:fixed;
+
+top:20px;
+
+left:20px;
+
+color:white;
+
+z-index:999;
+}
+
+.ui h1{
+
+font-size:40px;
+
+margin:0;
+
+color:#38bdf8;
+
+text-shadow:
+0 0 20px #38bdf8;
+}
+
+.ui p{
+
+font-size:22px;
+
+margin:8px 0;
+}
+
+/* BUTTONS */
+
+.backBtn{
+
+position:fixed;
+
+top:20px;
+
+right:20px;
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+90deg,
+#0ea5e9,
+#38bdf8
+);
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+color:white;
+
+z-index:999;
+}
+
+.restartBtn{
+
+position:fixed;
+
+top:90px;
+
+right:20px;
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+90deg,
+#ef4444,
+#f97316
+);
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+color:white;
+
+z-index:999;
+}
+
+/* CONTROLS */
+
+.controls{
+
+position:fixed;
+
+bottom:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:
+rgba(15,23,42,0.8);
+
+padding:18px 30px;
+
+border-radius:22px;
+
+font-size:20px;
+
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button
+class="backBtn"
+onclick="window.location.href='funlab.html'"
+>
+
+BACK
+
+</button>
+
+<button
+class="restartBtn"
+onclick="resetGame()"
+>
+
+RESTART
+
+</button>
+
+<div class="ui">
+
+<h1>ROCKET SPEED RUN</h1>
+
+<p>
+Score:
+<span id="score">0</span>
+</p>
+
+<p>
+Level:
+<span id="level">1</span>
+</p>
+
+</div>
+
+<div class="controls">
+
+HOLD SPACE TO BOOST 🚀
+
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+const canvas =
+document.getElementById("canvas");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+// UI
+
+const scoreText =
+document.getElementById("score");
+
+const levelText =
+document.getElementById("level");
+
+// GAME
+
+let score = 0;
+
+let level = 1;
+
+let boost = false;
+
+let gameOver = false;
+
+let stars = [];
+
+let obstacles = [];
+
+let particles = [];
+
+// STARS
+
+for(let i=0;i<220;i++){
+
+stars.push({
+
+x:
+Math.random()*canvas.width,
+
+y:
+Math.random()*canvas.height,
+
+size:
+Math.random()*2
+});
+}
+
+// ROCKET
+
+const rocket = {
+
+x:140,
+
+y:canvas.height/2,
+
+width:120,
+
+height:45,
+
+velocity:0
+};
+
+// RESET
+
+function resetGame(){
+
+score = 0;
+
+level = 1;
+
+boost = false;
+
+gameOver = false;
+
+rocket.y =
+canvas.height/2;
+
+rocket.velocity = 0;
+
+obstacles = [];
+
+particles = [];
+
+scoreText.innerText =
+score;
+
+levelText.innerText =
+level;
+}
+
+// OBSTACLES
+
+function spawnObstacle(){
+
+if(gameOver) return;
+
+obstacles.push({
+
+x:
+canvas.width + 200,
+
+y:
+Math.random()*
+(canvas.height-250)+100,
+
+width:
+50 + Math.random()*40,
+
+height:
+120 + Math.random()*180,
+
+speed:
+7 + level
+});
+}
+
+setInterval(
+spawnObstacle,
+1400
+);
+
+// FIRE
+
+function createFire(){
+
+for(let i=0;i<4;i++){
+
+particles.push({
+
+x:rocket.x,
+
+y:
+rocket.y
++
+rocket.height/2,
+
+vx:
+-4 - Math.random()*4,
+
+vy:
+(Math.random()-0.5)*4,
+
+size:
+Math.random()*6+2,
+
+life:40
+});
+}
+}
+
+// INPUT
+
+document.addEventListener(
+"keydown",
+e=>{
+
+if(e.code === "Space"){
+
+boost = true;
+}
+});
+
+document.addEventListener(
+"keyup",
+e=>{
+
+if(e.code === "Space"){
+
+boost = false;
+}
+});
+
+// COLLISION
+
+function hit(a,b){
+
+return(
+
+a.x < b.x + b.width &&
+
+a.x + a.width > b.x &&
+
+a.y < b.y + b.height &&
+
+a.y + a.height > b.y
+);
+}
+
+// DRAW LOOP
+
+function draw(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+// STARS
+
+stars.forEach(s=>{
+
+ctx.fillStyle =
+"white";
+
+ctx.beginPath();
+
+ctx.arc(
+s.x,
+s.y,
+s.size,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+s.x -= 2 + level*0.3;
+
+if(s.x < 0){
+
+s.x = canvas.width;
+}
+});
+
+// PHYSICS
+
+if(!gameOver){
+
+if(boost){
+
+rocket.velocity -= 0.55;
+
+createFire();
+
+}else{
+
+rocket.velocity += 0.35;
+}
+
+rocket.y += rocket.velocity;
+}
+
+// LIMITS
+
+if(rocket.y < 0){
+
+rocket.y = 0;
+
+rocket.velocity = 0;
+}
+
+if(
+rocket.y + rocket.height
+>
+canvas.height
+){
+
+rocket.y =
+canvas.height
+-
+rocket.height;
+
+rocket.velocity = 0;
+}
+
+// FIRE
+
+particles.forEach((p,index)=>{
+
+ctx.fillStyle =
+`rgba(255,140,0,${
+p.life/40
+})`;
+
+ctx.beginPath();
+
+ctx.arc(
+p.x,
+p.y,
+p.size,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+p.x += p.vx;
+
+p.y += p.vy;
+
+p.life--;
+
+if(p.life <= 0){
+
+particles.splice(index,1);
+}
+});
+
+// ROCKET
+
+const gradient =
+ctx.createLinearGradient(
+rocket.x,
+rocket.y,
+rocket.x,
+rocket.y+rocket.height
+);
+
+gradient.addColorStop(
+0,
+"#ff8080"
+);
+
+gradient.addColorStop(
+1,
+"#ef4444"
+);
+
+ctx.fillStyle =
+gradient;
+
+ctx.beginPath();
+
+ctx.moveTo(
+rocket.x,
+rocket.y + rocket.height/2
+);
+
+ctx.lineTo(
+rocket.x + 80,
+rocket.y
+);
+
+ctx.lineTo(
+rocket.x + 120,
+rocket.y + rocket.height/2
+);
+
+ctx.lineTo(
+rocket.x + 80,
+rocket.y + rocket.height
+);
+
+ctx.closePath();
+
+ctx.fill();
+
+// WINDOW
+
+ctx.beginPath();
+
+ctx.arc(
+rocket.x + 70,
+rocket.y + 22,
+8,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"#7dd3fc";
+
+ctx.fill();
+
+// OBSTACLES
+
+obstacles.forEach((o,index)=>{
+
+o.x -= o.speed;
+
+// DRAW
+
+ctx.fillStyle =
+"#1e293b";
+
+ctx.fillRect(
+o.x,
+o.y,
+o.width,
+o.height
+);
+
+ctx.shadowBlur = 25;
+
+ctx.shadowColor =
+"#38bdf8";
+
+ctx.strokeStyle =
+"#38bdf8";
+
+ctx.strokeRect(
+o.x,
+o.y,
+o.width,
+o.height
+);
+
+ctx.shadowBlur = 0;
+
+// REMOVE
+
+if(o.x + o.width < 0){
+
+obstacles.splice(index,1);
+
+score += 10;
+
+scoreText.innerText =
+score;
+
+// LEVEL UP
+
+if(score % 100 === 0){
+
+level++;
+
+levelText.innerText =
+level;
+}
+}
+
+// COLLISION
+
+if(
+hit(rocket,o)
+&&
+!gameOver
+){
+
+gameOver = true;
+
+setTimeout(()=>{
+
+alert(
+"CRASHED 🚀\n\nScore: "
++ score
+);
+
+resetGame();
+
+},100);
+}
+});
+
+requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+
+</html>

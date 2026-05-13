@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Impact.X Academy</title>
+
+<link rel="stylesheet"
+href="academy.css">
+
+<style>
+
+/* ZOOM NOTICE */
+
+.zoomNotice{
+
+position:fixed;
+
+top:15px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:
+rgba(15,23,42,0.95);
+
+border:2px solid #38bdf8;
+
+padding:12px 24px;
+
+border-radius:18px;
+
+color:white;
+
+font-size:15px;
+
+font-weight:bold;
+
+z-index:999999;
+
+box-shadow:
+0 0 25px rgba(56,189,248,0.3);
+
+text-align:center;
+
+max-width:700px;
+
+pointer-events:none;
+}
+
+.title{
+
+margin-top:70px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="zoomNotice">
+
+⚠️ Adjust browser zoom if parts of the quiz appear cut off.
+CTRL + Mouse Wheel or CTRL + - / +
+
+</div>
+
+<div class="academy-container">
+
+  <!-- BACK BUTTON -->
+
+  <button id="backBtn">
+    ← Back To Simulator
+  </button>
+
+  <!-- TITLE -->
+
+  <h1 class="title">
+    IMPACT.X Academy
+  </h1>
+
+  <!-- STATS -->
+
+  <div class="stats">
+
+    <div id="xp">
+      XP: 0
+    </div>
+
+    <div id="streak">
+      Streak: 0
+    </div>
+
+  </div>
+
+  <!-- QUESTION CARD -->
+
+  <div class="question-card">
+
+    <pre id="question"></pre>
+
+    <input
+      type="number"
+      id="answerInput"
+      placeholder="Enter Answer"
+    >
+
+    <button onclick="submitAnswer()">
+      Submit
+    </button>
+
+    <p id="result"></p>
+
+    <!-- ACADEMY TOOLS -->
+
+<div class="academy-tools">
+
+<button id="hintBtn">
+💡 Hint
+</button>
+
+<button id="leaderboardBtn">
+🏆 Leaderboard
+</button>
+
+</div>
+
+<div id="hintBox"></div>
+
+<div id="leaderboardBox"></div>
+
+  </div>
+
+</div>
+
+<script src="academy.js"></script>
+
+</body>
+</html>

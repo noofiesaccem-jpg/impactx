@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<link rel="stylesheet" href="funlab.css">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FUN LAB</title>
+
+<style>
+
+/* ZOOM NOTICE */
+
+.zoomNotice{
+
+position:fixed;
+
+top:15px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:
+rgba(15,23,42,0.95);
+
+border:2px solid #38bdf8;
+
+padding:12px 24px;
+
+border-radius:18px;
+
+color:white;
+
+font-size:15px;
+
+font-weight:bold;
+
+z-index:999999;
+
+box-shadow:
+0 0 25px rgba(56,189,248,0.3);
+
+text-align:center;
+
+max-width:700px;
+
+pointer-events:none;
+}
+
+body{
+
+margin:0;
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+radial-gradient(circle at top,#071b34,#020617);
+
+font-family:Arial;
+
+overflow:hidden;
+}
+
+/* MAIN BOX */
+
+.funlab{
+
+width:700px;
+
+padding:50px;
+
+border-radius:35px;
+
+background:
+rgba(15,23,42,0.78);
+
+backdrop-filter:blur(20px);
+
+border:
+1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 0 60px rgba(56,189,248,0.18);
+
+text-align:center;
+
+margin-top:70px;
+}
+
+/* TITLE */
+
+h1{
+
+font-size:95px;
+
+margin:0;
+
+color:#38bdf8;
+
+text-shadow:
+0 0 25px #38bdf8,
+0 0 55px #38bdf8;
+
+margin-bottom:25px;
+}
+
+/* SUBTITLE */
+
+.subtitle{
+
+font-size:24px;
+
+color:#cbd5e1;
+
+margin-bottom:45px;
+}
+
+/* BUTTONS */
+
+.labButton{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:8px;
+
+width:100%;
+
+padding:28px;
+
+margin-bottom:25px;
+
+border-radius:28px;
+
+background:
+linear-gradient(
+145deg,
+rgba(56,189,248,0.18),
+rgba(15,23,42,0.9)
+);
+
+border:
+2px solid rgba(56,189,248,0.3);
+
+cursor:pointer;
+
+transition:0.25s;
+
+box-shadow:
+0 0 25px rgba(56,189,248,0.12);
+
+text-align:left;
+
+color:white;
+}
+
+.labButton:hover{
+
+transform:
+translateY(-8px) scale(1.03);
+
+background:
+linear-gradient(
+145deg,
+rgba(56,189,248,0.35),
+rgba(15,23,42,1)
+);
+
+box-shadow:
+0 0 45px rgba(56,189,248,0.45);
+
+border:
+2px solid rgba(125,211,252,0.95);
+}
+
+.labButton h2{
+
+margin:0;
+
+font-size:38px;
+
+color:white;
+}
+
+.labButton p{
+
+margin:0;
+
+font-size:19px;
+
+color:#cbd5e1;
+}
+
+/* BACK BUTTON */
+
+.backBtn{
+
+margin-top:20px;
+
+padding:18px 40px;
+
+font-size:22px;
+
+font-weight:bold;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+90deg,
+#0ea5e9,
+#38bdf8
+);
+
+color:white;
+
+transition:0.25s;
+
+box-shadow:
+0 0 30px rgba(56,189,248,0.35);
+}
+
+.backBtn:hover{
+
+transform:scale(1.06);
+
+box-shadow:
+0 0 45px rgba(56,189,248,0.7);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="zoomNotice">
+
+⚠️ Adjust browser zoom if parts of the page appear cut off.
+CTRL + Mouse Wheel or CTRL + - / +
+
+</div>
+
+<div class="funlab">
+
+<h1>FUN LAB</h1>
+
+<p class="subtitle">
+
+Interactive Physics Playground
+
+</p>
+
+<!-- SPEED RUN -->
+
+<button
+class="labButton"
+onclick="window.location.href='speedrun.html'"
+>
+
+<h2>🚀 SPEED RUN</h2>
+
+<p>
+
+Drive a rocket with boost mode
+
+</p>
+
+</button>
+
+<!-- GRAVITY -->
+
+<button
+class="labButton"
+onclick="window.location.href='gravityzone.html'"
+>
+
+<h2>🌍 GRAVITY ZONE</h2>
+
+<p>
+
+Spawn planets and watch gravity physics
+
+</p>
+
+</button>
+
+<!-- EXPLOSION -->
+
+<button
+class="labButton"
+onclick="window.location.href='explosion.html'"
+>
+
+<h2>💥 EXPLOSION TEST</h2>
+
+<p>
+
+Destroy targets before the timer runs out
+
+</p>
+
+</button>
+
+<!-- BACK -->
+
+<button
+class="backBtn"
+onclick="window.location.href='index.html'"
+>
+
+← BACK TO IMPACT.X
+
+</button>
+
+</div>
+
+</body>
+
+</html>

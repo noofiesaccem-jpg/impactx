@@ -1,0 +1,402 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+
+  overflow:hidden;
+
+  font-family:Arial,sans-serif;
+
+  background:#020617;
+
+  color:white;
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+
+  inset:0;
+
+  background:
+
+  radial-gradient(
+    circle at 20% 20%,
+    rgba(56,189,248,0.12),
+    transparent 30%
+  ),
+
+  radial-gradient(
+    circle at 80% 30%,
+    rgba(239,68,68,0.12),
+    transparent 30%
+  ),
+
+  radial-gradient(
+    circle at 50% 80%,
+    rgba(14,165,233,0.08),
+    transparent 35%
+  );
+
+  z-index:-2;
+}
+
+body::after{
+
+  content:"";
+
+  position:fixed;
+
+  inset:0;
+
+  background-image:
+
+  linear-gradient(
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px
+  ),
+
+  linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px
+  );
+
+  background-size:40px 40px;
+
+  z-index:-1;
+}
+
+/* =========================
+LAYOUT
+========================= */
+
+.container{
+
+  display:flex;
+
+  width:100vw;
+  height:100vh;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+.sidebar{
+
+  width:360px;
+
+  height:100vh;
+
+  overflow-y:auto;
+
+  padding:24px;
+
+  background:
+  rgba(15,23,42,0.82);
+
+  backdrop-filter:blur(16px);
+
+  border-right:
+  1px solid rgba(56,189,248,0.15);
+
+  flex-shrink:0;
+}
+
+/* SCROLLBAR */
+
+.sidebar::-webkit-scrollbar{
+
+  width:8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+  background:#38bdf8;
+
+  border-radius:20px;
+}
+
+/* =========================
+HEADINGS
+========================= */
+
+.sidebar h1{
+
+  font-size:50px;
+
+  line-height:0.95;
+
+  margin-bottom:20px;
+
+  color:#38bdf8;
+
+  text-shadow:
+  0 0 20px #38bdf8;
+}
+
+.subtitle{
+
+  color:#cbd5e1;
+
+  margin-bottom:25px;
+}
+
+.section{
+
+  margin-bottom:28px;
+}
+
+.section h2{
+
+  margin-bottom:14px;
+}
+
+/* =========================
+LABELS
+========================= */
+
+label{
+
+  display:block;
+
+  margin-top:12px;
+
+  margin-bottom:8px;
+
+  color:#e2e8f0;
+}
+
+/* =========================
+SLIDERS
+========================= */
+
+input[type="range"]{
+
+  width:100%;
+
+  accent-color:#38bdf8;
+}
+
+/* =========================
+BUTTONS
+========================= */
+
+button{
+
+  width:100%;
+
+  padding:16px;
+
+  margin-top:14px;
+
+  border:none;
+
+  border-radius:16px;
+
+  cursor:pointer;
+
+  font-size:15px;
+
+  font-weight:bold;
+
+  color:white;
+
+  background:
+  linear-gradient(
+    135deg,
+    #0ea5e9,
+    #2563eb
+  );
+
+  box-shadow:
+  0 0 18px rgba(56,189,248,0.3);
+
+  transition:0.25s;
+}
+
+button:hover{
+
+  transform:
+  translateY(-2px);
+
+  box-shadow:
+  0 0 28px rgba(56,189,248,0.7);
+}
+
+.mode-buttons{
+
+  display:flex;
+
+  gap:10px;
+}
+
+/* =========================
+INFO BOX
+========================= */
+
+.results{
+
+  margin-top:30px;
+
+  padding:22px;
+
+  border-radius:22px;
+
+  background:
+  rgba(30,41,59,0.72);
+
+  border:
+  1px solid rgba(56,189,248,0.18);
+
+  backdrop-filter:blur(12px);
+
+  word-wrap:break-word;
+}
+
+.results h2{
+
+  color:#38bdf8;
+
+  margin-bottom:18px;
+
+  font-size:30px;
+}
+
+.results p{
+
+  margin-bottom:20px;
+
+  line-height:1.8;
+
+  color:#e2e8f0;
+
+  font-size:15px;
+}
+
+/* =========================
+CANVAS
+========================= */
+
+#canvas{
+
+  flex:1;
+
+  display:block;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #020617,
+    #07152b
+  );
+}
+
+#academyBtn{
+
+width:100%;
+
+padding:18px;
+
+margin-top:16px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+90deg,
+#8b5cf6,
+#6366f1
+);
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.3s;
+}
+
+#academyBtn:hover{
+
+transform:scale(1.03);
+
+box-shadow:
+0 0 20px rgba(139,92,246,0.5);
+}
+
+/* =========================
+SMALL LAPTOP FIX
+========================= */
+
+@media (max-width:1366px){
+
+/* ANALYTICS PANEL */
+
+#analytics,
+.analytics{
+
+transform:scale(0.72);
+
+transform-origin:top right;
+
+right:-20px !important;
+
+top:-10px !important;
+}
+
+/* GRAPH PANEL */
+
+canvas#graphCanvas{
+
+transform:scale(0.72);
+
+transform-origin:bottom right;
+
+right:-35px !important;
+
+bottom:-20px !important;
+}
+
+/* RESULT BOXES */
+
+.result-box,
+.results-container{
+
+transform:scale(0.82);
+
+transform-origin:center;
+}
+
+/* UI PANEL */
+
+.controls,
+.control-panel{
+
+transform:scale(0.85);
+
+transform-origin:top left;
+}
+
+}
+
+
+body{
+
+padding-top:60px;
+}
